@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.edu.uit.mobile.preview",
+      "sha256_cert_fingerprints": [
+        "87:E2:BF:7B:BF:1A:57:63:75:46:05:BD:B4:78:C4:23:4D:79:70:B6:18:2A:D5:31:C7:4E:8F:1D:57:3D:5E:8E"
+      ]
+    }
+  }
+]

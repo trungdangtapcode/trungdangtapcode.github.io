@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SE114 Schedule Demo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: #ffffff;
+      --page: #eef3ff;
+      --ink: #101e41;
+      --muted: #455878;
+      --accent: #1849b8;
+      --border: #ccd8ef;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #101e41;
+        --page: #0b1530;
+        --ink: #f5f8ff;
+        --muted: #b9cded;
+        --accent: #93e8fe;
+        --border: #455878;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 6vw, 4rem);
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 36rem;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 5vw, 2.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-block-start: .28rem solid var(--accent);
+      border-radius: .75rem;
+    }
+
+    header p:first-child {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: .35rem 0 .65rem;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      line-height: 1.14;
+    }
+
+    h2 {
+      margin: 0 0 .35rem;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    p { margin: 0; }
+    code { overflow-wrap: anywhere; }
+
+    section {
+      margin-block: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      background: var(--page);
+    }
+
+    #selected-date {
+      display: block;
+      margin-bottom: .18rem;
+      font-size: clamp(1.18rem, 4vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    #date-parameter, footer { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>SE114 · Android App Links</p>
+      <h1>Schedule demo</h1>
+      <p>You’re viewing the web version of this schedule link.</p>
+    </header>
+
+    <section aria-labelledby="date-heading">
+      <h2 id="date-heading">Selected date</h2>
+      <div id="date-selection" hidden>
+        <time id="selected-date"></time>
+        <p id="date-parameter"></p>
+      </div>
+      <p id="date-error" hidden></p>
+      <noscript>Enable JavaScript to display the date from the link.</noscript>
+    </section>
+
+    <footer>
+      <p>This public demo shows the date in the link. It displays no student or timetable data.</p>
+    </footer>
+  </main>
+  <script>
+    const dates = new URLSearchParams(window.location.search).getAll("date");
+    const dateSelection = document.getElementById("date-selection");
+    const dateError = document.getElementById("date-error");
+
+    if (dates.length === 0) {
+      dateError.textContent = "This link does not include a date.";
+      dateError.hidden = false;
+    } else {
+      const value = dates[0];
+      const date = new Date(value + "T00:00:00Z");
+      const isValid = dates.length === 1 &&
+        /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value) &&
+        !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value;
+
+      if (isValid) {
+        const time = document.getElementById("selected-date");
+        time.dateTime = value;
+        time.textContent = new Intl.DateTimeFormat("en-GB", {
+          dateStyle: "full", timeZone: "UTC"
+        }).format(date);
+        document.getElementById("date-parameter").textContent = value;
+        dateSelection.hidden = false;
+      } else {
+        dateError.textContent = "Use one valid calendar date in YYYY-MM-DD format.";
+        dateError.hidden = false;
+      }
+    }
+  </script>
+</body>
+</html>
