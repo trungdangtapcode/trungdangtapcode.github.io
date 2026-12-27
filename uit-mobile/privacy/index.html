@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>UIT Mobile Privacy Policy</title>
+  <meta name="description" content="You choose which services to connect. Your phone retrieves records directly from UIT and keeps local copies for offline use. The project does not run a central student database. Courses, schedules and reminders work without an external AI provider.">
+  <link rel="canonical" href="https://trungdangtapcode.github.io/uit-mobile/privacy/">
+  <link rel="alternate" hreflang="en" href="https://trungdangtapcode.github.io/uit-mobile/privacy/">
+  <link rel="alternate" hreflang="vi" href="https://trungdangtapcode.github.io/uit-mobile/privacy/vi/">
+  <style>
+    :root {
+      --paper: #f8fafc;
+      --ink: #102a43;
+      --muted: #425971;
+      --accent: #075fa4;
+      --line: #c5d4e2;
+      --highlight: #e7f2fc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111c28;
+        --ink: #e6f2ff;
+        --muted: #afc4d9;
+        --accent: #76c5ff;
+        --line: #364e65;
+        --highlight: #192f43;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.62 "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 45rem; padding: 0 clamp(1.125rem, 5vw, 2rem) 3rem; margin: 0 auto; }
+    header { border-top: .25rem solid var(--accent); padding: .5rem 0 1rem; }
+    .metadata, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
+    .metadata { justify-content: space-between; font-size: .875rem; color: var(--muted); }
+    .metadata span { flex: 1 1 7rem; text-wrap: balance; }
+    .metadata a { padding: 0 .75rem; background: var(--highlight); }
+    p { margin: .875rem 0; }
+    h1, h2 { line-height: 1.24; text-wrap: balance; }
+    h1 { font-size: clamp(1.55rem, 1.1rem + 2.4vw, 2.25rem); letter-spacing: -.025em; margin: 1.25rem 0 .375rem; }
+    h2 { font-size: 1.25rem; margin: 0; scroll-margin: 1.25rem; }
+    h2:target { color: var(--accent); }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      max-width: 100%;
+      text-underline-offset: .21em;
+    }
+    a:focus-visible { outline: .15rem solid var(--accent); outline-offset: .1875rem; }
+    .summary { font-size: 1.0625rem; }
+    article { counter-reset: topic; }
+    section { border-top: 1px solid var(--line); padding: 1.5rem 0 .625rem; }
+    h2::before {
+      counter-increment: topic;
+      content: counter(topic, decimal-leading-zero);
+      color: var(--accent);
+      font-size: .8125rem;
+      font-variant-numeric: tabular-nums;
+      margin-right: .75rem;
+      vertical-align: .125em;
+    }
+    .contact {
+      margin-top: .875rem;
+      padding: 1.5rem 1rem .875rem;
+      background: var(--highlight);
+      border-top: .1875rem solid var(--accent);
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 28px),
+                         calc(100% - 28px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+    }
+    .contact a { font-size: 1.0625rem; }
+    footer { padding-top: 1rem; }
+    @media print {
+      nav, .metadata a, footer { display: none; }
+      body { background: white; color: black; font-size: 11pt; }
+      h2 { break-after: avoid; }
+      .contact { break-inside: avoid; clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="top">
+    <header>
+      <div class="metadata">
+        <span>Version 1.0 · Effective 28 December 2026</span>
+        <a href="https://trungdangtapcode.github.io/uit-mobile/privacy/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+      </div>
+      <h1>UIT Mobile Privacy Policy</h1>
+      <nav>
+        <a href="#delete-data">How to delete data</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="summary">UIT Mobile is an independent Android app for students at the University of Information Technology, VNU-HCM (UIT). Nguyễn Trần Nhật Trung maintains it with community contributors. UIT operates the university services.</p>
+      <p>You choose which services to connect. Your phone retrieves records directly from UIT and keeps local copies for offline use. The project does not run a central student database. Courses, schedules and reminders work without an external AI provider.</p>
+    </header>
+    <article>
+      <section aria-labelledby="sign-in">
+        <h2 id="sign-in">Connecting to UIT</h2>
+        <p>UIT Mobile uses existing university accounts. It does not create a separate UIT Mobile account. For Courses (Moodle) and Portal, you enter your password on a UIT page in a temporary browser. The app saves session cookies, account identifiers and your display name so it can reconnect. It does not capture your SSO password.</p>
+        <p>UIT Forum uses a separate sign-in. The Forum form temporarily handles your username, password and any verification code and sends them over HTTPS to UIT Forum. It saves the resulting session and discards the password and code.</p>
+      </section>
+      <section aria-labelledby="courses">
+        <h2 id="courses">Courses and academic records</h2>
+        <p>To show your schedule, progress and account services, the app retrieves and caches records from the UIT services you link. These can include your name, student number, date of birth, faculty, program, courses, rooms, exam dates, course materials, grades, credits, tuition, procedures and graduation status.</p>
+        <p>Background updates can check changes, deadlines and submission status, including individual extensions. If you enable notifications or add a home-screen widget, people with a view of your screen may see course or assignment details. You can disable notifications in Android settings and remove widgets from your home screen.</p>
+      </section>
+      <section aria-labelledby="profile">
+        <h2 id="profile">Detailed student profile</h2>
+        <p>When you open your profile, Portal can return contact and family information, health and insurance records, bank details, awards, a portrait and document scans. The detailed viewer uses these records in memory for display and clears its working copy when you close the profile. The basic student and academic records described above can remain in the local cache.</p>
+      </section>
+      <section aria-labelledby="messages">
+        <h2 id="messages">Messages, submissions and Forum</h2>
+        <p>When you submit coursework, send a message, publish or edit a post, react, save a Forum bookmark or vote, the app sends the relevant files, text or selection and your session to the selected service. That service determines who can see the result and how long it stays available.</p>
+        <p>Signed-in Forum content is held in memory. One encrypted local draft per Forum account can survive disconnection. Use Discard to remove it. Public Forum pages, saved topics and reading positions use a separate device cache. Use Clear Forum data to remove those local copies.</p>
+      </section>
+      <section aria-labelledby="public-sources">
+        <h2 id="public-sources">Public sources and network activity</h2>
+        <p>The app can refresh enabled public announcement feeds in the background, including Portal by default. Public searches, opened pages and images can send search terms or topic identifiers to the relevant UIT site. UIT Assistant uses predefined phrases for public discovery. Announcements you save and your read status stay on this device until cleared or replaced.</p>
+        <p>Services you contact can receive your IP address, request time and technical details needed to answer the request. External links open with the app or browser you choose. The project does not sell personal data, display ads or include third-party advertising or analytics SDKs.</p>
+        <p>If you open the online policy, GitHub Pages logs your IP address for security. The policy bundled with the app can be read offline.</p>
+      </section>
+      <section aria-labelledby="assistant">
+        <h2 id="assistant">Private questions and public chats</h2>
+        <p>My UIT data reads only the categories you allow for the selected account. It calculates answers on your phone. Refreshing an answer can contact UIT. Questions, results and grade estimates stay in memory. Revoking access clears the conversation. Clearing the chat leaves the underlying academic cache intact.</p>
+        <p>When you refresh upcoming deadlines, the app considers earlier deadlines from the last 30 days and checks submission details for up to eight assignments to find extensions. It can cache the extended date and check time. It checks permission to submit again on a new request.</p>
+        <p>Public-source chat history is encrypted on this device and shared across sign-ins. Other people who use this installation may see those conversations. Delete individual turns or clear the workspace to remove it. Automatic routing can miss personal wording. Use My UIT data for private questions. Keep credentials and student records out of public chats.</p>
+      </section>
+      <section aria-labelledby="ai">
+        <h2 id="ai">UMA and optional AI services</h2>
+        <p>UMA uses a separate UIT single sign-on session and may answer from university records you are allowed to see. When you ask UMA, the app sends the question, selected source settings and up to three previous exchanges to UIT. The app keeps its local conversation in memory. UIT may retain its own logs.</p>
+        <p>External AI starts disconnected. If you connect a provider, it receives the credentials for that connection. When you use Direct OpenAI, a connected ChatGPT account or an HTTPS gateway, your chosen service can receive your prompt, relevant history and selected text, such as course excerpts, code, public posts, author labels or source links. A gateway operator can forward this content to another model provider. The app does not attach UIT credentials to these requests.</p>
+        <p>ChatGPT authorization happens in your browser. The app keeps tokens, account labels and registration identifiers for the connection. Keyword search within downloaded materials runs locally. If you choose semantic search, the app sends the passages you confirm and search queries you submit to OpenAI. It stores the resulting document index on your phone.</p>
+        <p>External providers apply their own retention and processing rules. They may process data outside Vietnam. Disconnecting a provider does not erase previous requests. Signing out of ChatGPT removes local tokens and attempts remote revocation. Registration information can remain for later sign-in.</p>
+      </section>
+      <section aria-labelledby="security">
+        <h2 id="security">Local storage and security</h2>
+        <p>The app uses HTTPS for remote service requests. It uses Android Keystore keys and AES-256-GCM to encrypt saved sessions, AI credentials and selected feature stores. Android isolates app storage from other apps. Some caches, databases and downloads rely on that protection without additional app encryption.</p>
+        <p>Local sessions can remain until you disconnect or replace them, even after server access expires. Saved files, reading positions, bookmarks, notes, checklists, study plans, practice materials, maps and search indexes can remain until replaced or deleted. The app disables Android Auto Backup. Device transfers can depend on your phone manufacturer. Protect your phone with a screen lock.</p>
+      </section>
+      <section aria-labelledby="delete-data">
+        <h2 id="delete-data">Manage or delete data</h2>
+        <p>In account settings, remove a linked account to delete its local session, cached records, downloads and account-specific study data. Remove each service separately. Announcement history, public-source chats, Forum drafts and AI connections have separate controls.</p>
+        <p>To remove all local app data for this installation, clear storage for UIT Mobile in Android settings or uninstall it. Files, images, calendars and notes you export or share can remain in another app or storage location. Delete those copies at the destination.</p>
+        <p>Removing a local connection does not delete your UIT account, cancel a submission or erase server records. Contact UIT for university records and the relevant provider for its own data. To end a remote session, use that service’s account controls.</p>
+      </section>
+      <section aria-labelledby="choices">
+        <h2 id="choices">Your choices and policy changes</h2>
+        <p>You may ask about access, correction, deletion, restrictions or withdrawal of consent as applicable. The maintainers cannot remotely inspect or erase data held only on your phone. Use the contact below for questions about the app.</p>
+        <p>We publish revisions with a version and effective date. Where a new use requires your consent, we will ask before that use begins.</p>
+      </section>
+      <section class="contact" aria-labelledby="contact">
+        <h2 id="contact">Privacy contact</h2>
+        <p>Contact Nguyễn Trần Nhật Trung about how UIT Mobile handles your information. Describe the feature and the help you need. Do not send passwords, verification codes, session tokens, student records or scans.</p>
+        <a href="mailto:tcuong1000@gmail.com">tcuong1000@gmail.com</a>
+        <p>If you email us, we use your address and the information you provide to respond and resolve the request. We keep correspondence for as long as needed to handle the request and meet applicable legal obligations. Your email provider and Gmail also process the message.</p>
+      </section>
+    </article>
+    <footer><a href="#top">Back to top ↑</a></footer>
+  </main>
+</body>
+</html>
